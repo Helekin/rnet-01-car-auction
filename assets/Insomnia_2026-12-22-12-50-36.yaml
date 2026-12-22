@@ -1,0 +1,98 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Auctions
+meta:
+  id: wrk_af579e4dd2c047b1afbfdeb5bb7dbad3
+  created: 1797957931345
+  modified: 1797957931345
+  description: ""
+collection:
+  - url: "{{ _.URL }}/api/auctions"
+    name: Get auctions
+    meta:
+      id: req_a0c62ed6746f4f00b50943e7bc35074e
+      created: 1797957936105
+      modified: 1797958070842
+      isPrivate: false
+      description: ""
+      sortKey: -1797957936105
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.URL }}/api/auctions/:id"
+    name: Get auctions by ID
+    meta:
+      id: req_b158587178334e4aae463718e47e1727
+      created: 1797958102614
+      modified: 1797958122587
+      isPrivate: false
+      description: ""
+      sortKey: -1796496215296.5
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    pathParameters:
+      - name: id
+        value: audi-r8
+  - url: "{{ _.URL }}/api/auctions"
+    name: Create new auction
+    meta:
+      id: req_091ace265c57457e867278655c9eec74
+      created: 1797959407505
+      modified: 1797960177994
+      isPrivate: false
+      description: ""
+      sortKey: -1797959407505
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+        	"make": "Ford",
+        	"model": "Escort",
+        	"color": "White",
+        	"year": "2021",
+        	"milage": "10000",
+        	"imageUrl": "https://cdn.pixabay.com/photo/2018/10/28/14/34/oldtimer-3778936_1280.jpg",
+        	"reservePrice": "100",
+        	"description": "This is a ford escort car created for the purposes of a demo",
+        	"auctionEnd": "{% faker 'isoTimestamp' %}"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_142752253341ab08a480d7f69d6f5b049c2a5742
+    created: 1797957931346
+    modified: 1797957931346
+environments:
+  name: Base Environment
+  meta:
+    id: env_142752253341ab08a480d7f69d6f5b049c2a5742
+    created: 1797957931345
+    modified: 1797958018141
+    isPrivate: false
+  data:
+    URL: http://localhost:5001
