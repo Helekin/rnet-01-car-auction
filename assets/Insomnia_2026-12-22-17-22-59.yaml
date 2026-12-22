@@ -1,0 +1,128 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Auctions
+meta:
+  id: wrk_0c29cea381c34e948e762ee060c9e879
+  created: 1797971934290
+  modified: 1797971934290
+  description: ""
+collection:
+  - url: "{{ _.URL }}/api/auctions"
+    name: Get auctions
+    meta:
+      id: req_883e59f221c74cb5a1571c33d8cb5cbc
+      created: 1797957936105
+      modified: 1797958070842
+      isPrivate: false
+      description: ""
+      sortKey: -1797957936105
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.URL }}/api/auctions/:id"
+    name: Get auctions by ID
+    meta:
+      id: req_92b6ef73ad3244a69cc78ec7f8f88240
+      created: 1797958102614
+      modified: 1797977772171
+      isPrivate: false
+      description: ""
+      sortKey: -1796496215296.5
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    pathParameters:
+      - name: id
+        value: e241962a-3206-4a3f-b1b2-0d0fef2cbfe2
+  - url: "{{ _.URL }}/api/auctions"
+    name: Create new auction
+    meta:
+      id: req_15dfda2f7a00483d91efa7151f0bb418
+      created: 1797959407505
+      modified: 1797960177994
+      isPrivate: false
+      description: ""
+      sortKey: -1797959407505
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+        	"make": "Ford",
+        	"model": "Escort",
+        	"color": "White",
+        	"year": "2021",
+        	"milage": "10000",
+        	"imageUrl": "https://cdn.pixabay.com/photo/2018/10/28/14/34/oldtimer-3778936_1280.jpg",
+        	"reservePrice": "100",
+        	"description": "This is a ford escort car created for the purposes of a demo",
+        	"auctionEnd": "{% faker 'isoTimestamp' %}"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.URL }}/api/auctions/:id"
+    name: Update new auction
+    meta:
+      id: req_45bcddcfc3a144efad8ca38d23a3556b
+      created: 1797977571520
+      modified: 1797977612557
+      isPrivate: false
+      description: ""
+      sortKey: -1797958671805
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"make": "Ford Updated"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    pathParameters:
+      - name: id
+        value: e241962a-3206-4a3f-b1b2-0d0fef2cbfe2
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_489ae836a96d42a3a62896960afa20fd
+    created: 1797957931346
+    modified: 1797957931346
+environments:
+  name: Base Environment
+  meta:
+    id: env_57881fc1c07048eaa683e180a8cf3512
+    created: 1797957931345
+    modified: 1797958018141
+    isPrivate: false
+  data:
+    URL: http://localhost:5001
