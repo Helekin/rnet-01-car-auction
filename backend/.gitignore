@@ -277,5 +277,7 @@ __pycache__/
 # App settings
 AuctionService/appsettings.json
 AuctionService/appsettings.Development.json
+SearchService/appsettings.json
+SearchService/appsettings.Development.json
 
 # End of https://www.toptal.com/developers/gitignore/api/aspnetcore
